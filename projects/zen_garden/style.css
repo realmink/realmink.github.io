@@ -8,6 +8,299 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Redaction+20:ital,wght@0,400;0,700;1,400&display=swap');
 
-body{
-    background-color:Papayawhip;
+body {
+    background-color: #eaf4fb;
+    color: #172b45;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+    margin: 0;
 }
+
+a {
+    color: #174f83;
+}
+
+a:hover {
+    color: #092b4c;
+}
+
+h1, h2, h3 {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+/* Disclaimer */
+#disclaimer {
+    background-color: #102d4d;
+    color: white;
+    border: 2px solid #081d33;
+    padding: 10px;
+    text-align: center;
+}
+
+#disclaimer p {
+    color: white;
+    margin: 5px;
+}
+
+#disclaimer a {
+    color: #cceaff;
+    text-decoration: underline;
+}
+
+/* Keyboard focus */
+a:focus,
+button:focus {
+    outline: 3px solid #e5a900;
+    outline-offset: 3px;
+}
+
+/* Header and navigation */
+#utility-nav ul {
+    display: flex;
+    justify-content: space-around;
+    list-style: none;
+    background-color: #c8e4f7;
+    border: 1px solid #174f83;
+    padding: 12px;
+    margin: 0;
+}
+
+#branding {
+    text-align: center;
+    padding: 15px;
+}
+
+#branding img {
+    width: 75vw;
+    max-width: 600px;
+    height: auto;
+}
+
+.menu {
+    display: flex;
+    justify-content: space-around;
+    list-style: none;
+    background-color: #174f83;
+    padding: 15px;
+    margin: 0;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px;
+}
+
+.menu a:hover {
+    background-color: #c8e4f7;
+    color: #102d4d;
+}
+
+/* Dropdown menus */
+.menu-item {
+    position: relative;
+}
+
+.submenu {
+    display: none;
+    position: absolute;
+    background-color: #c8e4f7;
+    list-style: none;
+    padding: 10px;
+    min-width: 150px;
+    z-index: 2;
+}
+
+.submenu a {
+    display: block;
+    color: #102d4d;
+}
+
+.menu-item:hover .submenu,
+.menu-item:focus-within .submenu {
+    display: block;
+}
+
+/* Main content layout */
+#main {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-areas:
+        "hero hero"
+        "news events"
+        "quick quick";
+    gap: 20px;
+    padding: 20px;
+}
+
+#hero {
+    grid-area: hero;
+}
+
+#news {
+    grid-area: news;
+}
+
+#events {
+    grid-area: events;
+}
+
+#quick-links {
+    grid-area: quick;
+}
+
+/* Hero section */
+.hero-image {
+    width: 100%;
+    max-height: 45vh;
+    object-fit: cover;
+}
+
+.hero-text {
+    text-align: center;
+    background-color: #d5ebfa;
+    padding: 15px;
+}
+
+.hero-text h1 {
+    color: #102d4d;
+}
+
+/* News cards */
+.card-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    list-style: none;
+    padding: 0;
+}
+
+.card {
+    background-color: white;
+    border: 1px solid #9bbbd3;
+    padding: 10px;
+    text-align: center;
+}
+
+.card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+#news h2,
+#events h2,
+#quick-links h2 {
+    color: #102d4d;
+}
+
+.more-link a {
+    background-color: #c8e4f7;
+    border: 1px solid #174f83;
+    padding: 6px;
+    text-decoration: none;
+}
+
+/* Events */
+.event-list {
+    list-style: none;
+    padding: 0;
+}
+
+.event {
+    background-color: white;
+    border-left: 4px solid #397eae;
+    margin-bottom: 12px;
+    padding: 12px;
+}
+
+.event-date,
+.date {
+    color: #174f83;
+    font-weight: bold;
+}
+
+/* Quick links */
+.quick-link-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    list-style: none;
+    padding: 0;
+}
+
+.quick-link-list a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #c8e4f7;
+    border: 1px solid #9bbbd3;
+    padding: 15px;
+    color: #102d4d;
+    text-decoration: none;
+}
+
+.quick-link-list img {
+    width: 30px;
+    height: auto;
+}
+
+/* Footer */
+#site-footer {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 20px;
+    background-color: #102d4d;
+    color: white;
+    padding: 20px;
+}
+
+#site-footer a,
+#site-footer p {
+    color: white;
+}
+
+#social {
+    width: 200px;
+    max-width: 100%;
+}
+
+#district-contact img {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+}
+
+/* Phone layout */
+@media (max-width: 600px) {
+    #utility-nav ul,
+    .menu {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .submenu {
+        display: block;
+        position: static;
+        background-color: #d5ebfa;
+    }
+
+    #main {
+        display: block;
+    }
+
+    .card-list,
+    .quick-link-list {
+        grid-template-columns: 1fr;
+    }
+
+    #site-footer {
+        grid-template-columns: 1fr;
+    }
+
+    #branding img {
+        width: 95%;
+    }
+}
+
